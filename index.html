@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Noah Melgar · The Ruckus Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one centered card, contact first, scan panel, then the six lines of work */
+:root{
+  --bg:#eef0f4; --card:#ffffff; --fg:#14171f; --muted:#5a6272; --line:#dde1e8;
+  --accent:#d9580a; --accent-ink:#ffffff; --chip:#f4f5f8;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101319; --card:#181c24; --fg:#eceff4; --muted:#9aa3b2; --line:#2a303b;
+  --accent:#ff8a3d; --accent-ink:#1a0f06; --chip:#1f242e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101319; --card:#181c24; --fg:#eceff4; --muted:#9aa3b2; --line:#2a303b;
+  --accent:#ff8a3d; --accent-ink:#1a0f06; --chip:#1f242e; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 40px}
+.card{max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.band{height:8px;background:repeating-linear-gradient(115deg,var(--accent) 0 18px,transparent 18px 30px)}
+.head{padding:26px 24px 8px;display:flex;gap:16px;align-items:center}
+.mark{flex:none;width:64px;height:64px;border-radius:15px;box-shadow:0 0 0 1px var(--line)}
+.mark svg{display:block;width:100%;height:100%}
+.stripes path{animation:rl-stripe .9s cubic-bezier(.2,.75,.2,1) both}
+.stripes path:nth-child(2){animation-delay:.06s}.stripes path:nth-child(3){animation-delay:.12s}
+.stripes path:nth-child(4){animation-delay:.18s}.stripes path:nth-child(5){animation-delay:.24s}
+.stripes path:nth-child(6){animation-delay:.3s}.stripes path:nth-child(7){animation-delay:.36s}
+.stripes path:nth-child(8){animation-delay:.42s}
+@keyframes rl-stripe{from{transform:translateX(-44px)}to{transform:none}}
+.glint{opacity:.32;transform:translateX(-10px);animation:rl-glint 7s ease-in-out 1.6s infinite}
+@keyframes rl-glint{0%{transform:translateX(-10px)}16%{transform:translateX(110px)}100%{transform:translateX(110px)}}
+@media (prefers-reduced-motion:reduce){.stripes path,.glint{animation:none}.glint{opacity:0}}
+h1{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;margin:0;text-wrap:balance}
+.role{margin:4px 0 0;color:var(--muted);font-weight:500}
+.role b{color:var(--fg);font-weight:600}
+.clear{display:inline-block;margin:8px 0 0;padding:2px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.06em}
+.tagline{margin:0;padding:10px 24px 4px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent)}
+li b{display:block;font-weight:600;color:var(--fg)}
+li div{color:var(--muted);font-size:14px;min-width:0}
+.section{padding:18px 24px;display:flex;flex-direction:column;gap:12px}
+.label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0}
+.email{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.email a{color:var(--fg);font-weight:600;font-size:16px;text-decoration:none;border-bottom:2px solid var(--accent);word-break:break-all;user-select:all}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--fg);padding:8px 12px;font-weight:500;font-size:14px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600;padding:12px 16px;width:100%;font-size:15px}
+.scan{border-top:1px solid var(--line);border-bottom:1px solid var(--line);align-items:center;text-align:center}
+.qr{background:#fff;border-radius:12px;padding:6px;width:220px;max-width:100%}
+.qr svg{display:block;width:100%;height:auto}
+.actions{gap:10px;padding-top:12px}
+.secondary{background:var(--chip);color:var(--fg);border:1px solid var(--line);font-weight:600;padding:12px 16px;font-size:15px}
+.textbtn{display:block;box-sizing:border-box;text-align:center;text-decoration:none;border-radius:10px}
+.hint{margin:0;color:var(--muted);font-size:13px;max-width:30ch}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:translateY(-1px)}
+.foot{padding:4px 24px 22px;color:var(--muted);font-size:12px}
+.toast{min-height:1.2em;font-size:13px;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:no-preference){button{transition:filter .15s}button:hover{filter:brightness(.95)}}
+</style>
+</head>
+<body>
+
+<main class="card">
+  <div class="band" aria-hidden="true"></div>
+  <header class="head">
+    <div class="mark"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="The Ruckus Labs logo">
+      <defs>
+        <clipPath id="rl-tile"><rect width="64" height="64" rx="15"/></clipPath>
+        <clipPath id="rl-r"><path clip-rule="evenodd" d="M18 12 H36 Q48 12 48 24 Q48 33 40 35 L49 52 H39.5 L31.5 36 H27 V52 H18 Z M27 20 V28.5 H35 Q39 28.5 39 24.2 Q39 20 35 20 Z"/></clipPath>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="#14171f"/>
+      <path d="M18 12 H36 Q48 12 48 24 Q48 33 40 35 L49 52 H39.5 L31.5 36 H27 V52 H18 Z M27 20 V28.5 H35 Q39 28.5 39 24.2 Q39 20 35 20 Z" fill="#d9580a" fill-rule="evenodd"/>
+      <g clip-path="url(#rl-tile)"><g class="stripes" stroke="#14171f" stroke-width="2.6"><path d="M-22 64 L8 0"/><path d="M-11 64 L19 0"/><path d="M0 64 L30 0"/><path d="M11 64 L41 0"/><path d="M22 64 L52 0"/><path d="M33 64 L63 0"/><path d="M44 64 L74 0"/><path d="M55 64 L85 0"/></g></g>
+      <g clip-path="url(#rl-r)"><g transform="skewX(-28)"><rect class="glint" x="-24" y="0" width="9" height="64" fill="#ffffff"/></g></g>
+    </svg></div>
+    <div>
+      <h1>Noah Melgar</h1>
+      <p class="role"><b>CEO</b> · The Ruckus Labs</p>
+      <p class="clear">TS/SCI</p>
+    </div>
+  </header>
+  <p class="tagline">Small teams. Big ruckus.</p>
+
+  <section class="section actions" aria-label="Save or text">
+    <a class="primary textbtn" href="noah-melgar.vcf">Save contact</a>
+    <a class="secondary textbtn" href="sms:+15028020732?&amp;body=Hi%20Noah%2C%20great%20meeting%20you.%20This%20is%20">Text Noah</a>
+    <p id="toast" class="toast" aria-live="polite"></p>
+  </section>
+
+  <section class="section" aria-label="Email">
+    <p class="label">Email</p>
+    <div class="email">
+      <a id="em" href="mailto:noah@theruckuslabs.com">noah@theruckuslabs.com</a>
+      <button id="copyEmail" type="button">Copy</button>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Mobile">
+    <p class="label">Mobile</p>
+    <div class="email">
+      <a id="ph" href="tel:+15028020732">(502) 802-0732</a>
+      <button id="copyPhone" type="button">Copy</button>
+    </div>
+  </section>
+
+  <section class="section" aria-label="LinkedIn">
+    <p class="label">LinkedIn</p>
+    <div class="email">
+      <a href="https://www.linkedin.com/in/noah-melgar-11252839/" target="_blank" rel="noopener">linkedin.com/in/noah-melgar</a>
+    </div>
+  </section>
+
+
+  <section class="section" aria-label="What we do">
+    <p class="label">What we do</p>
+    <ul>
+      <li><div><b>Custom AI agents</b> We design and build AI agents that take real work off your team.</div></li>
+      <li><div><b>AI that pays off, through EXO</b> We help businesses large and small get measurable value from AI.</div></li>
+      <li><div><b>DoW tech tiger teams</b> We lead small, fast teams that crack hard technology problems.</div></li>
+      <li><div><b>Business development</b> We find, shape and win the right opportunities.</div></li>
+      <li><div><b>Operations</b> We run day-to-day operations for tech-enabled services contracts.</div></li>
+      <li><div><b>Proposal SME</b> Subject-matter expertise that turns proposals into wins.</div></li>
+    </ul>
+  </section>
+  <p class="foot">The Ruckus Labs LLC</p>
+</main>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  function say(t){toast.textContent=t;}
+  function sel(el){try{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}}
+  function copy(text,fallbackEl,done){
+    try{
+      navigator.clipboard.writeText(text).then(function(){say(done);},function(){sel(fallbackEl);say('Selected. Copy it from here.');});
+    }catch(e){sel(fallbackEl);say('Selected. Copy it from here.');}
+  }
+  var em=document.getElementById('em');
+  document.getElementById('copyEmail').addEventListener('click',function(){copy('noah@theruckuslabs.com',em,'Email copied');});
+  var ph=document.getElementById('ph');
+  document.getElementById('copyPhone').addEventListener('click',function(){copy('(502) 802-0732',ph,'Number copied');});
+})();
+</script>
+</body>
+</html>
